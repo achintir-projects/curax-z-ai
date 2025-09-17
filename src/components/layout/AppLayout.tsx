@@ -12,7 +12,7 @@ import {
   Stethoscope, 
   Mic, 
   Apple, 
-  FileUpload, 
+  Upload, 
   Menu,
   Heart,
   Settings,
@@ -27,7 +27,7 @@ const navigation = [
   { name: 'Symptom Checker', href: '/symptom-checker', icon: Stethoscope },
   { name: 'Voice Diagnosis', href: '/voice-diagnosis', icon: Mic },
   { name: 'Food Analysis', href: '/food-analysis', icon: Apple },
-  { name: 'Upload & Analysis', href: '/upload-analysis', icon: FileUpload, premium: true },
+  { name: 'Upload & Analysis', href: '/upload-analysis', icon: Upload, premium: true },
 ]
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
