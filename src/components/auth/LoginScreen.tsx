@@ -25,12 +25,12 @@ export function LoginScreen() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-green-50 to-blue-50 p-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+          <div className="w-16 h-16 bg-gradient-to-br from-green-500 to-teal-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
             <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
-              <div className="w-5 h-5 bg-gradient-to-br from-blue-500 to-indigo-600 rounded"></div>
+              <div className="w-5 h-5 bg-gradient-to-br from-green-500 to-teal-600 rounded"></div>
             </div>
           </div>
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Welcome to CuraX AI</h1>
@@ -62,11 +62,11 @@ export function LoginScreen() {
             <div className="mt-6 text-center">
               <p className="text-sm text-gray-600">
                 By signing in, you agree to our{' '}
-                <a href="#" className="text-blue-600 hover:underline">
+                <a href="#" className="text-green-600 hover:underline">
                   Terms of Service
                 </a>{' '}
                 and{' '}
-                <a href="#" className="text-blue-600 hover:underline">
+                <a href="#" className="text-green-600 hover:underline">
                   Privacy Policy
                 </a>
               </p>

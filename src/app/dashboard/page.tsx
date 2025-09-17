@@ -122,9 +122,9 @@ export default function Dashboard() {
 
   const getRecordTypeColor = (type: string) => {
     switch (type) {
-      case 'symptom_check': return 'text-red-600 bg-red-50'
-      case 'food_analysis': return 'text-green-600 bg-green-50'
-      case 'medical_upload': return 'text-blue-600 bg-blue-50'
+      case 'symptom_check': return 'text-green-600 bg-green-50'
+      case 'food_analysis': return 'text-emerald-600 bg-emerald-50'
+      case 'medical_upload': return 'text-teal-600 bg-teal-50'
       default: return 'text-gray-600 bg-gray-50'
     }
   }
@@ -235,7 +235,7 @@ export default function Dashboard() {
               {familyMembers.map((member) => (
                 <div key={member.id} className="flex items-center justify-between p-3 border rounded-lg">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center text-white font-medium">
+                    <div className="w-10 h-10 bg-gradient-to-br from-green-500 to-teal-600 rounded-full flex items-center justify-center text-white font-medium">
                       {member.full_name.charAt(0)}
                     </div>
                     <div>
@@ -328,7 +328,7 @@ export default function Dashboard() {
             </Link>
             <Link href="/voice-diagnosis">
               <Button variant="outline" className="w-full h-20 flex flex-col gap-2">
-                <div className="w-6 h-6 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center">
+                <div className="w-6 h-6 bg-gradient-to-br from-green-500 to-teal-600 rounded-full flex items-center justify-center">
                   <div className="w-3 h-3 bg-white rounded-full"></div>
                 </div>
                 <span>Voice Diagnosis</span>

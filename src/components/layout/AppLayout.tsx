@@ -36,11 +36,11 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
   const Sidebar = ({ mobile = false }: { mobile?: boolean }) => (
     <div className={cn(
-      "flex flex-col h-full bg-gradient-to-b from-blue-50 to-white",
+      "flex flex-col h-full bg-gradient-to-b from-green-50 to-white",
       mobile && "w-full"
     )}>
       <div className="flex items-center gap-3 p-6 border-b">
-        <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center">
+        <div className="w-10 h-10 bg-gradient-to-br from-green-500 to-teal-600 rounded-lg flex items-center justify-center">
           <Heart className="w-6 h-6 text-white" />
         </div>
         <div>
@@ -61,7 +61,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               className={cn(
                 "flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors",
                 isActive
-                  ? "bg-blue-100 text-blue-700"
+                  ? "bg-green-100 text-green-700"
                   : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
               )}
               onClick={() => mobile && setSidebarOpen(false)}
@@ -119,7 +119,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             <Menu className="w-5 h-5" />
           </Button>
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center">
+            <div className="w-8 h-8 bg-gradient-to-br from-green-500 to-teal-600 rounded-lg flex items-center justify-center">
               <Heart className="w-4 h-4 text-white" />
             </div>
             <span className="font-semibold">CuraX AI</span>
