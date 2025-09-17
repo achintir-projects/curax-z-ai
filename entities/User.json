@@ -1,0 +1,10 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "plan": { "type": "string", "enum": ["free", "basic", "premium"], "default": "free" },
+    "region": { "type": "string", "enum": ["tier1", "tier2"], "default": "tier1" },
+    "food_analysis_count": { "type": "number", "default": 0 },
+    "food_analysis_reset_date": { "type": "string", "format": "date" }
+  }
+}

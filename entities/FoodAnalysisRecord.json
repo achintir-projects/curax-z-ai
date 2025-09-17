@@ -1,0 +1,15 @@
+{
+  "name": "FoodAnalysisRecord",
+  "type": "object",
+  "properties": {
+    "family_member_id": { "type": "string" },
+    "food_description": { "type": "string" },
+    "image_url": { "type": "string" },
+    "ingredients": { "type": "array", "items": { "type": "string" } },
+    "allergens": { "type": "array", "items": { "type": "string" } },
+    "safety_rating": { "type": "string", "enum": ["safe", "caution", "avoid"] },
+    "nutritional_analysis": { "type": "string" },
+    "recommendations": { "type": "array", "items": { "type": "string" } }
+  },
+  "required": ["family_member_id", "food_description"]
+}

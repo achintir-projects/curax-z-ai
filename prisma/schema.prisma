@@ -14,19 +14,96 @@ datasource db {
 }
 
 model User {
-  id        String   @id @default(cuid())
-  email     String   @unique
-  name      String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id                       String   @id @default(cuid())
+  email                    String   @unique
+  name                     String?
+  plan                     String   @default("free") // free, basic, premium
+  region                   String   @default("tier1") // tier1, tier2
+  food_analysis_count      Int      @default(0)
+  food_analysis_reset_date DateTime?
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+  
+  // Relations
+  family_members           FamilyMember[]
+  health_records           HealthRecord[]
+  food_analysis_records    FoodAnalysisRecord[]
+  medical_upload_records   MedicalUploadRecord[]
 }
 
-model Post {
-  id        String   @id @default(cuid())
-  title     String
-  content   String?
-  published Boolean  @default(false)
-  authorId  String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+model FamilyMember {
+  id                 String   @id @default(cuid())
+  full_name          String
+  relationship       String   // self, spouse, child, parent, other
+  date_of_birth      DateTime
+  gender             String   // male, female, other
+  medical_conditions String   // JSON array stored as string
+  allergies          String   // JSON array stored as string
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+  
+  // Relations
+  user_id            String
+  user               User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  
+  health_records     HealthRecord[]
+  food_analysis_records FoodAnalysisRecord[]
+  medical_upload_records MedicalUploadRecord[]
+}
+
+model HealthRecord {
+  id              String   @id @default(cuid())
+  family_member_id String
+  user_id         String
+  record_type     String   // symptom_check, food_analysis, medical_upload
+  title           String
+  symptoms        String   // JSON array stored as string
+  ai_analysis     String?
+  severity        String?  // low, medium, high, emergency
+  recommendations String   // JSON array stored as string
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  // Relations
+  user            User         @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  family_member   FamilyMember @relation(fields: [family_member_id], references: [id], onDelete: Cascade)
+}
+
+model FoodAnalysisRecord {
+  id                  String   @id @default(cuid())
+  family_member_id    String
+  user_id             String
+  food_description    String
+  image_url           String?
+  ingredients         String   // JSON array stored as string
+  allergens           String   // JSON array stored as string
+  safety_rating       String   // safe, caution, avoid
+  nutritional_analysis String?
+  recommendations     String   // JSON array stored as string
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+  
+  // Relations
+  user                User         @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  family_member       FamilyMember @relation(fields: [family_member_id], references: [id], onDelete: Cascade)
+}
+
+model MedicalUploadRecord {
+  id                   String   @id @default(cuid())
+  family_member_id     String
+  user_id              String
+  file_url             String
+  file_type            String   // pdf, jpg, png
+  document_type        String?
+  analysis_summary     String?
+  key_findings         String   // JSON array stored as string
+  potential_conditions String   // JSON array stored as string
+  confidence_level     String?  // low, medium, high
+  recommendations      String   // JSON array stored as string
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+  
+  // Relations
+  user                 User         @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  family_member        FamilyMember @relation(fields: [family_member_id], references: [id], onDelete: Cascade)
 }

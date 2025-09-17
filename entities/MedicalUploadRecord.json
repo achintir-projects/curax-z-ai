@@ -1,0 +1,16 @@
+{
+  "name": "MedicalUploadRecord",
+  "type": "object",
+  "properties": {
+    "family_member_id": { "type": "string" },
+    "file_url": { "type": "string" },
+    "file_type": { "type": "string", "enum": ["pdf", "jpg", "png"] },
+    "document_type": { "type": "string" },
+    "analysis_summary": { "type": "string" },
+    "key_findings": { "type": "array", "items": { "type": "string" } },
+    "potential_conditions": { "type": "array", "items": { "type": "string" } },
+    "confidence_level": { "type": "string", "enum": ["low", "medium", "high"] },
+    "recommendations": { "type": "array", "items": { "type": "string" } }
+  },
+  "required": ["family_member_id", "file_url", "file_type"]
+}

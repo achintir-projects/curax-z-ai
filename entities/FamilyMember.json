@@ -1,0 +1,13 @@
+{
+  "name": "FamilyMember",
+  "type": "object",
+  "properties": {
+    "full_name": { "type": "string" },
+    "relationship": { "type": "string", "enum": ["self", "spouse", "child", "parent", "other"] },
+    "date_of_birth": { "type": "string", "format": "date" },
+    "gender": { "type": "string", "enum": ["male", "female", "other"] },
+    "medical_conditions": { "type": "array", "items": { "type": "string" } },
+    "allergies": { "type": "array", "items": { "type": "string" } }
+  },
+  "required": ["full_name", "relationship", "date_of_birth", "gender"]
+}

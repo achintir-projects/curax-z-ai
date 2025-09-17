@@ -1,0 +1,14 @@
+{
+  "name": "HealthRecord",
+  "type": "object",
+  "properties": {
+    "family_member_id": { "type": "string" },
+    "record_type": { "type": "string", "enum": ["symptom_check", "food_analysis", "medical_upload"] },
+    "title": { "type": "string" },
+    "symptoms": { "type": "array", "items": { "type": "string" } },
+    "ai_analysis": { "type": "string" },
+    "severity": { "type": "string", "enum": ["low", "medium", "high", "emergency"] },
+    "recommendations": { "type": "array", "items": { "type": "string" } }
+  },
+  "required": ["family_member_id", "record_type", "title"]
+}
